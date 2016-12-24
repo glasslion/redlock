@@ -90,6 +90,10 @@ class RedLock(object):
         else:
             # To enable release of an externally stored key
             self.lock_key = key
+        # In python3 the lock_key must be a instance bytes (which is
+        # in python2 the same as str)
+        if isinstance(self.lock_key, str):
+            self.lock_key = self.lock_key.encode()
 
         if created_by_factory:
             self.factory = None
