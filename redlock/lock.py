@@ -189,8 +189,8 @@ class RedLock(object):
             ttl = self.ttl
         acquired = self.acquire_node(node)
         try:
-            if not acquired and node.get(self.resource) == self.lock_key:
-                if node.ttl(self.resource):
+            if acquired or node.get(self.resource) == self.lock_key:
+                if node.expire(self.resource, ttl):
                     return True
         except (redis.exceptions.ConnectionError,
                 redis.exceptions.TimeoutError):
