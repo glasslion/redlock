@@ -126,8 +126,7 @@ class RedLock(object):
         Get the total number of milliseconds in a timedelta object with
         microsecond precision.
         """
-        delta_seconds = delta.seconds + delta.days * 24 * 3600
-        return (delta.microseconds + delta_seconds * 10**6) / 10**3
+        return delta.total_seconds() * 10**3
 
     def locked(self):
         for node in self.redis_nodes:
