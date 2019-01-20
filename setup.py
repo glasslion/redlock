@@ -1,4 +1,4 @@
-from setuptools import setup, find_packages  # Always prefer setuptools over distutils
+from setuptools import setup  # Always prefer setuptools over distutils
 from codecs import open  # To use a consistent encoding
 from os import path
 
@@ -9,7 +9,7 @@ try:
     with open(path.join(here, 'README.rst'), encoding='utf-8') as f:
         long_description = f.read()
 except (OSError, IOError) as e:
-    # We use markdown for documentation. The restructured Text version 
+    # We use markdown for documentation. The restructured Text version
     # is only used for pypi.
     long_description = ""
 
@@ -63,9 +63,7 @@ setup(
     # What does your project relate to?
     keywords='redis lock distributed',
 
-    # You can just specify the packages manually here if your project is
-    # simple. Or you can use find_packages().
-    packages=find_packages(exclude=['contrib', 'docs', 'tests*']),
+    py_modules=['redlock'],
 
     # List run-time dependencies here.  These will be installed by pip when your
     # project is installed. For an analysis of "install_requires" vs pip's

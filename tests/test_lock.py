@@ -1,5 +1,4 @@
-from redlock import RedLock, ReentrantRedLock, RedLockError
-from redlock.lock import CLOCK_DRIFT_FACTOR
+from redlock import RedLock, ReentrantRedLock, RedLockError, CLOCK_DRIFT_FACTOR
 import mock
 import time
 import unittest

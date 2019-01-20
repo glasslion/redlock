@@ -10,6 +10,9 @@ import uuid
 
 import redis
 
+__all__ = ["RedLock", "ReentrantRedLock", "RedLockFactory", "RedLockError"]
+
+__VERSION__ = '1.2.0'
 
 DEFAULT_RETRY_TIMES = 3
 DEFAULT_RETRY_DELAY = 200
