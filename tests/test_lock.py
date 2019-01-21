@@ -23,6 +23,12 @@ def test_simple_lock():
     assert locked is True
 
 
+def test_release_unlocked():
+    lock = RedLock("test_release_unlocked")
+    with pytest.raises(RuntimeError):
+        lock.release()
+
+
 def test_lock_is_locked():
     lock = RedLock("test_lock_is_locked")
     # Clear possible initial states
